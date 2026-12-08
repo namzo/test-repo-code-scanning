@@ -7,7 +7,7 @@ import ssl
 def sample_markup_length() -> int:
     sample = "<p>Fixture</p><script></script>"
     filtered = re.sub(
-        r"<script\b[^>]*>.*?</script>", "", sample, flags=re.IGNORECASE | re.DOTALL
+        r"<script\b[^>]*>.*?</script\b[^>]*>", "", sample, flags=re.IGNORECASE | re.DOTALL
     )
     return len(filtered)
 
